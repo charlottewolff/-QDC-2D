@@ -37,6 +37,8 @@ STEP;4      ------- Analyse jointing degree
            METHOD;circular        -------Analyse jointset with circular scanline
                                   --INPUT 
                                   --CIRCLES 
+                                  --MASKS (to apply a mask bool 0/1 or path to the mask)
+				If inscribed ROI is wanted for the analysis please run standalone script generate_inscribed_ROI_masks.m to produce txt files 					for inscribed ROIs and import them as MASK in Template file.
            METHOD;volume          -------Compute block volume and joint count
                                   --JOINTS;name(j1);orientation;spacing 
                                   --JOINTS;name(j2);orientation;spacing 
@@ -46,3 +48,5 @@ STEP;4      ------- Analyse jointing degree
 NOTE 
 SYNTHETIC;bool to specify if synthetic dataset. (Not mandatory)
 If 1, observation window will be defined 
+
+If inscribed ROI is wanted for the analysis please run standalone script generate_inscribed_ROI_masks.m to produce txt files for inscribed ROIs and import tham as MASK in Template file.

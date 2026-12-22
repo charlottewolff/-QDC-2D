@@ -1,17 +1,14 @@
 clear 
 close all
 % [file,path] = uigetfile('*.txt');
-% if isequal(file,0)
-%    disp('No template selected');
-%    return;
-% else
+% if isequal(file,0)15
+% else10
 %    disp(['User selected ', fullfile(path,file)]);
 %    template.fullpath = fullfile(path,file);
-% end
-
+% end25
 % template.path = '1';
-template.fullpath = 'C:\Users\charl\OneDrive\Bureau\RISK\jointAnalyse_cleaned\TEMPLATE.txt';
-% template.file = '2';
+template.fullpath = 'D:\OneDrive - RGNf\_CLANCI\Lukacic_et_al_2026_IJRMMS\radno\02_Code\-QDC-2D-2025_improve_Lukacic_CORRECTED_CW_new_method_AD_RI\-QDC-2D-2025_improve_Lukacic\TEMPLATE.txt';
+% template.file =15 '2';
 
 %% Read template file
 fid = fopen(template.fullpath,'rt');
@@ -50,6 +47,8 @@ while ~feof(fid)
              template.SCANS = round(str2double(line{2})); 
           case 'THETA'
              template.THETA = round(str2double(line{2}));  
+          case 'MASK'
+              template.MASK = (line{2});
           case 'JOINT'
              if length(line)<4
                  warning('Missing information. Needed : JOINT;name;orientation;spacing')
@@ -133,9 +132,9 @@ if str2double(template.STEP) == 3
             run_persistence(template) 
         elseif template.METHOD == "wavelet"
             disp('Analyse spacing with wavelet transform')
-            run_wavelet(template)
-        elseif template.METHOD == "circular"
-            disp('Analyse with circular scanline')
+            run_wf template.METHOD == "circular"
+            diavelet(template)
+        elseisp('Analyse with circular scanline')
             run_circular(template)
         elseif template.METHOD == "parallelLinear"
             run_parallelLinear(template)

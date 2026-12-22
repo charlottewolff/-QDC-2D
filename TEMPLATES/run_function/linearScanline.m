@@ -13,15 +13,16 @@ function [frequency, spacing_real, THETA] = linearScanline(nodes, info_scanline)
     Yb  = best_scanline.Yb;
     
     figure(1);
-    clf; %clear figure window 
+    clf;
     hold on    
     plot_nodes(nodes);
-    plot(Xsl{1},Ysl{1},'k--','LineWidth',1)%plot scanline
-    plot(Xb{1},Yb{1},'g-.','LineWidth',1)%plot scanline extend
+    plot(Xsl{1},Ysl{1},'k--','LineWidth',1)
+    plot(Xb{1},Yb{1},'g-.','LineWidth',1)
+    
     XYi = [];
     for i=1:length(nodes.iD)
-        [xi,yi]    = polyxpoly(nodes.x{i}, nodes.y{i}, Xsl{1},Ysl{1});% find intersection between polyline and scanline
-        plot(xi,yi,'rx')%plot intersection scanline and joints
+        [xi,yi] = polyxpoly(nodes.x{i}, nodes.y{i}, Xsl{1},Ysl{1});
+        plot(xi,yi,'rx')
         XYi = [XYi; xi yi]; %#ok<AGROW>
     end
     
@@ -32,7 +33,6 @@ function [frequency, spacing_real, THETA] = linearScanline(nodes, info_scanline)
         ylim([window.minY,window.maxY])
     end
     
-        
     %% POST-PROCESSING
     %-- joint direction 
     figure(2)
@@ -50,12 +50,15 @@ function [frequency, spacing_real, THETA] = linearScanline(nodes, info_scanline)
     ax.ThetaZeroLocation = 'Top';
 
     %-- joint tracelength and spacing
-    coord_cross     = sortrows([XYi;[Xsl{1}' Ysl{1}']],1);
-    spacing_app     = sqrt(diff(coord_cross(:,1)).^2+diff(coord_cross(:,2)).^2);
-    spacing_real    = spacing_app .* abs(sin(pi/2 - mean(THETA) - best_scanline.theta_scanline));
-    frequency       = 1/mean(spacing_real);
-    fprintf('Spacing frequency : %f', frequency);
-    
+    coord_cross  = sortrows(XYi, 1);
+    spacing_app  = sqrt(diff(coord_cross(:,1)).^2+diff(coord_cross(:,2)).^2);
+    spacing_real = spacing_app .* abs(sin(pi/2 - mean(THETA) - best_scanline.theta_scanline));
+    frequency    = 1/mean(spacing_real);
+    fprintf('Discontinuity frequency (P10) : %f\n', frequency);
+
+    %% EXPORT real spacing to CSV  <<< ONLY ADDITION
+    writematrix(spacing_real, 'spacing_real_linear_scanline.csv');
+
     figure(3);
     nbins = 10;
     subplot(311)
@@ -82,7 +85,6 @@ function [frequency, spacing_real, THETA] = linearScanline(nodes, info_scanline)
     xlabel('Orientation (°)')
     ylabel('CDF') 
     title('Cumulative distribution - Orientation')
-    xlabel('orientation(°)')
     hold on
     
     subplot(312)
